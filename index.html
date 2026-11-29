@@ -40,9 +40,9 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261025-reel-v11">
   <link rel="preload" href="./assets/intro/projection.webp" as="image">
-  <link rel="stylesheet" href="./assets/intro/intro.css?v=20261129-premiere-v1">
+  <link rel="stylesheet" href="./assets/intro/intro.css?v=20261129-reel-v1">
   <script src="./assets/lucide.min.js?v=0.468.0" defer></script>
-  <script src="./assets/intro/intro.js?v=20261129-premiere-v1" defer></script>
+  <script src="./assets/intro/intro.js?v=20261129-reel-v1" defer></script>
 </head>
 <body>
   <header class="opening-bar">
@@ -50,7 +50,7 @@
     <nav aria-label="Introduction" id="chapterNav" hidden>
       <a href="#memory" data-copy="navSearch">Find a film</a>
       <a href="#video" data-copy="navVideo">Add a film</a>
-      <a href="#evidence" data-copy="navEvidence">Results</a>
+      <a href="#evidence" data-copy="navEvidence">Review results</a>
     </nav>
     <div class="opening-actions">
       <button id="switchLanguage" class="language-button" type="button" hidden><i data-lucide="languages"></i><span lang="fa">فارسی</span></button>
@@ -84,7 +84,23 @@
             <a class="sample-link" href="#memory"><span data-copy="example">See a search example</span><i data-lucide="arrow-down"></i></a>
           </div>
         </div>
-        <div class="reel-edge" aria-hidden="true"><i></i><span>01 — 03</span></div>
+        <nav class="chapter-reel" id="chapterReel" aria-label="Chapter previews">
+          <a href="#memory">
+            <img src="./assets/intro/clue.webp" alt="" width="1100" height="733" loading="lazy" decoding="async">
+            <span class="reel-label"><span class="reel-number" aria-hidden="true">01</span><strong data-copy="navSearch">Find a film</strong></span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+          <a href="#video">
+            <img src="./assets/intro/reel.webp" alt="" width="1100" height="733" loading="lazy" decoding="async">
+            <span class="reel-label"><span class="reel-number" aria-hidden="true">02</span><strong data-copy="navVideo">Add a film</strong></span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+          <a href="#evidence">
+            <img src="./assets/intro/evidence.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
+            <span class="reel-label"><span class="reel-number" aria-hidden="true">03</span><strong data-copy="navEvidence">Review results</strong></span>
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </a>
+        </nav>
       </section>
       </div>
 

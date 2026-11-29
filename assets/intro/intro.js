@@ -54,6 +54,7 @@
     change.setAttribute("aria-label", lang === "fa" ? "Switch to English" : "تغییر زبان به فارسی");
     document.getElementById("chapterNav").hidden = false;
     document.getElementById("chapterNav").setAttribute("aria-label", lang === "fa" ? "فصل‌های معرفی" : "Introduction chapters");
+    document.getElementById("chapterReel").setAttribute("aria-label", lang === "fa" ? "پیش‌نمایش فصل‌ها" : "Chapter previews");
     const example = new URL(workspace);
     example.searchParams.set("draft", copy.query);
     document.getElementById("tryExample").href = example;
@@ -91,6 +92,13 @@
   if (motion) document.documentElement.classList.add("motion-ready");
   let waiting = false;
   const links = [...document.querySelectorAll("#chapterNav a")];
+  const reelLinks = [...document.querySelectorAll("#chapterReel a")];
+  const chapterLinks = [...links, ...reelLinks];
+  chapterLinks.forEach(link => link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const heading = document.getElementById(link.hash.slice(1))?.querySelector("h2");
+    requestAnimationFrame(() => heading?.focus({preventScroll:true}));
+  }));
   const hero = document.querySelector(".cinema-hero");
   const scenes = [...document.querySelectorAll("#journey .reveal, .chapter-splice")];
   const cues = [...document.querySelectorAll("[data-scroll-cue]")];
@@ -121,7 +129,10 @@
         node.style.setProperty("--cue", ease(progress).toFixed(3));
       });
     }
-    links.forEach(link => { if (link === active) link.setAttribute("aria-current","location"); else link.removeAttribute("aria-current"); });
+    chapterLinks.forEach(link => {
+      if (link.hash === active?.hash) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
   }
   window.addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { updateScroll(); waiting = false; }); } },{passive:true});
   window.addEventListener("resize", updateScroll);
