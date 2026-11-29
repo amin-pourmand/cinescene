@@ -37,6 +37,7 @@
   const workspace = document.getElementById("headerEnter").href;
   const params = new URLSearchParams(location.search);
   const returnView = params.get("return");
+  const needsChoice = document.documentElement.hasAttribute("data-choose-language") || params.has("choose");
   const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let language = "en";
 
@@ -62,9 +63,9 @@
     change.hidden = false;
     if (reset) {
       const chapter = document.getElementById(location.hash.slice(1));
-      if (chapter?.classList.contains("chapter")) {
+      if (chapter?.matches(".chapter, .evidence-stop")) {
         chapter.scrollIntoView({behavior:"instant"});
-        chapter.querySelector("h2")?.focus({preventScroll:true});
+        chapter.querySelector("h2, h3")?.focus({preventScroll:true});
       } else {
         window.scrollTo({top:0,behavior:"instant"});
         document.getElementById("mainTitle").focus({preventScroll:true});
@@ -125,10 +126,10 @@
   window.addEventListener("scroll", () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { updateScroll(); waiting = false; }); } },{passive:true});
   window.addEventListener("resize", updateScroll);
   const savedLanguage = read("cinescene-language");
-  if (!params.has("choose") && ["en","fa"].includes(savedLanguage)) {
+  if (!needsChoice && ["en","fa"].includes(savedLanguage)) {
     pick(savedLanguage);
     const chapter = document.getElementById(location.hash.slice(1));
-    if (chapter?.classList.contains("chapter")) requestAnimationFrame(() => chapter.scrollIntoView({behavior:"instant"}));
+    if (chapter?.matches(".chapter, .evidence-stop")) requestAnimationFrame(() => chapter.scrollIntoView({behavior:"instant"}));
   }
   window.lucide?.createIcons();
 })();

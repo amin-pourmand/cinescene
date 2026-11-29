@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-choose-language>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
         params.delete("intro");
         params.set("choose", "1");
         history.replaceState(null, "", url);
-      } else if (!params.has("choose") && !["#start", "#memory", "#video", "#evidence"].includes(url.hash)) {
+      } else if (!params.has("choose") && !["#start", "#memory", "#video", "#evidence", "#story-match", "#timed-match"].includes(url.hash)) {
         const workspaceView = ["#scenes", "#videos", "#import-video", "#library", "#system"].includes(url.hash);
         if (workspaceView || ["q", "draft", "type"].some(key => params.get(key)?.trim())) {
           const studio = new URL("./studio.html", url);
@@ -39,10 +39,10 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261025-reel-v11">
-  <link rel="preload" href="./assets/intro/cinema.webp" as="image">
-  <link rel="stylesheet" href="./assets/intro/intro.css?v=20261124-evidence-v1">
+  <link rel="preload" href="./assets/intro/projection.webp" as="image">
+  <link rel="stylesheet" href="./assets/intro/intro.css?v=20261129-premiere-v1">
   <script src="./assets/lucide.min.js?v=0.468.0" defer></script>
-  <script src="./assets/intro/intro.js?v=20261124-home-v1" defer></script>
+  <script src="./assets/intro/intro.js?v=20261129-premiere-v1" defer></script>
 </head>
 <body>
   <header class="opening-bar">
@@ -61,14 +61,14 @@
 
   <main id="start">
     <section class="language-gate" id="languageGate" aria-labelledby="chooseLanguage">
-      <div class="cinema-copy">
-        <span class="opening-kicker">Welcome to CineScene</span>
-        <h1 id="chooseLanguage" lang="fa" dir="rtl">از کدام زبان شروع کنیم؟</h1>
-        <p>Which language would you like to use?</p>
+      <div class="gate-copy">
+        <h1 class="gate-brand">Cine<span>Scene</span></h1>
+        <h2 id="chooseLanguage">Choose your language <span lang="fa" dir="rtl">زبان خود را انتخاب کنید</span></h2>
         <div class="language-options">
-          <button type="button" data-language="en" lang="en" disabled><span>English</span><i data-lucide="arrow-right"></i></button>
-          <button type="button" data-language="fa" lang="fa" disabled><span>فارسی</span><i data-lucide="arrow-left"></i></button>
+          <button type="button" data-language="en" lang="en" disabled><span>English</span><i data-lucide="arrow-up-right"></i></button>
+          <button type="button" data-language="fa" lang="fa" dir="rtl" disabled><span>فارسی</span><i data-lucide="arrow-up-left"></i></button>
         </div>
+        <noscript><p>Enable JavaScript to open CineScene. <span lang="fa" dir="rtl">برای ورود، جاوااسکریپت را فعال کنید.</span></p></noscript>
       </div>
     </section>
 
@@ -84,7 +84,7 @@
             <a class="sample-link" href="#memory"><span data-copy="example">See a search example</span><i data-lucide="arrow-down"></i></a>
           </div>
         </div>
-        <div class="reel-edge" aria-hidden="true"><span>01</span><i></i><span>03</span></div>
+        <div class="reel-edge" aria-hidden="true"><i></i><span>01 — 03</span></div>
       </section>
       </div>
 

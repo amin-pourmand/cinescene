@@ -1,4 +1,4 @@
-const CACHE_NAME = "cinescene-pwa-v20261124-startup-v1";
+const CACHE_NAME = "cinescene-pwa-v20261129-premiere-v1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,8 +8,9 @@ const ASSETS = [
   "./assets/app.js?v=20261124-startup-v1",
   "./assets/intro/workspace-language.js?v=20261124-intro-v9",
   "./assets/intro/index.html",
-  "./assets/intro/intro.css?v=20261124-evidence-v1",
-  "./assets/intro/intro.js?v=20261124-home-v1",
+  "./assets/intro/intro.css?v=20261129-premiere-v1",
+  "./assets/intro/intro.js?v=20261129-premiere-v1",
+  "./assets/intro/projection.webp",
   "./assets/intro/cinema.webp",
   "./assets/intro/clue.webp",
   "./assets/intro/reel.webp",
