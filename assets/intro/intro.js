@@ -96,8 +96,12 @@
   const chapterLinks = [...links, ...reelLinks];
   chapterLinks.forEach(link => link.addEventListener("click", event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const heading = document.getElementById(link.hash.slice(1))?.querySelector("h2");
-    requestAnimationFrame(() => heading?.focus({preventScroll:true}));
+    const chapter = document.getElementById(link.hash.slice(1));
+    if (!chapter) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    chapter.querySelector("h2")?.focus({preventScroll:true});
+    chapter.scrollIntoView({behavior:motion ? "smooth" : "instant"});
   }));
   const hero = document.querySelector(".cinema-hero");
   const scenes = [...document.querySelectorAll("#journey .reveal, .chapter-splice")];
