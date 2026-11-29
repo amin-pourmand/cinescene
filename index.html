@@ -40,9 +40,9 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261025-reel-v11">
   <link rel="preload" href="./assets/intro/projection.webp" as="image">
-  <link rel="stylesheet" href="./assets/intro/intro.css?v=20261129-reel-v1">
+  <link rel="stylesheet" href="./assets/intro/intro.css?v=20261129-proof-v1">
   <script src="./assets/lucide.min.js?v=0.468.0" defer></script>
-  <script src="./assets/intro/intro.js?v=20261129-reel-v2" defer></script>
+  <script src="./assets/intro/intro.js?v=20261129-proof-v1" defer></script>
 </head>
 <body>
   <header class="opening-bar">
@@ -128,9 +128,9 @@
           <div class="reel-layout">
             <div class="chapter-heading reveal">
               <h2 tabindex="-1" data-copy="videoTitle">Add a film to your collection</h2>
-              <p data-copy="videoBody">Choose a film file in Studio and select Add to collection. CineScene goes through the film and adds it to your collection so it can show up in Search.</p>
-              <p class="stage-output" data-copy="videoResult">When the film is ready, describe a scene from it. You can find the film and, when a scene matches, open that part of the video.</p>
-              <a class="chapter-link" href="./studio.html#import-video"><span data-copy="openVideos">Add a film in Studio</span><i data-lucide="arrow-up-right"></i></a>
+              <p data-copy="videoBody">In the local Studio, choose a video file and add subtitles if you have them. The crawler reads that file; it does not download films from the internet.</p>
+              <p class="stage-output" data-copy="videoResult">Studio cuts the video into timed sections and adds them to its search index. This public website can show the prepared examples, but cannot process a new file.</p>
+              <a class="chapter-link" href="./studio.html#import-video"><span data-copy="openVideoOptions">View Studio connection options</span><i data-lucide="arrow-up-right"></i></a>
             </div>
             <figure class="reel-figure scene-frame reveal"><img src="./assets/intro/reel.webp" width="1100" height="733" alt="" loading="lazy"></figure>
           </div>
@@ -139,6 +139,11 @@
             <li data-scroll-cue><span class="step-icon"><i data-lucide="scissors"></i></span><div><strong data-copy="segment">Let CineScene go through the film</strong><span data-copy="segmentDetail">It finds where scenes begin and end, then saves useful details such as images and any available dialogue.</span></div></li>
             <li data-scroll-cue><span class="step-icon"><i data-lucide="scan-search"></i></span><div><strong data-copy="index">Find the film in Search</strong><span data-copy="indexDetail">When Studio confirms the film was added, go to Search and describe a scene from it.</span></div></li>
           </ol>
+          <details class="crawler-proof">
+            <summary><i data-lucide="clipboard-check"></i><span data-copy="crawlerSample">Crawler test: Last Stop Lantern</span></summary>
+            <p data-copy="crawlerInput">The 27-second test film and its narration subtitles went into local Studio. The title was absent before the test. Studio saved six timed sections and added one title to the index.</p>
+            <p data-copy="crawlerOutcome">Eleven of twelve reworded descriptions returned the new film first with a matching section. This tests import and search using subtitles, not recognition from images alone. The 58-second review is included with the report.</p>
+          </details>
         </div>
       </section>
 
@@ -175,8 +180,8 @@
           </section>
         </div>
         <details class="recorded-example">
-          <summary><i data-lucide="flask-conical"></i><span data-copy="recordedExample">View a recorded scene test</span></summary>
-          <p data-copy="recordedResult">In an eight-second silent clip, a description of the change from a flower to a building matched scene 2, starting at 00:04.000.</p>
+          <summary><i data-lucide="flask-conical"></i><span data-copy="recordedExample">Separate test: image-only scene search</span></summary>
+          <p data-copy="recordedResult">This eight-second clip has no audio or subtitles. One middle frame per section was not enough to distinguish them. Comparing multiple frames in order found the change from a flower to a building in section two, which starts at 00:04.</p>
           <div class="recorded-frames">
             <figure><img src="./assets/silent-study/frame-early.jpg" width="384" height="256" alt="" loading="lazy"><figcaption><span data-copy="flower">Flower</span><time datetime="PT6S">00:06.000</time></figcaption></figure>
             <figure><img src="./assets/silent-study/frame-late.jpg" width="384" height="256" alt="" loading="lazy"><figcaption><span data-copy="tower">Tower</span><time datetime="PT7.667S">00:07.667</time></figcaption></figure>

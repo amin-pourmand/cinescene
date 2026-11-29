@@ -147,6 +147,10 @@ html[dir="rtl"] .evidence-cue::after {transform-origin:right}
 .recorded-example {width:min(1068px,calc(100% - 72px));margin:auto;border-block:1px solid #576b70}
 .recorded-example summary {padding:12px 0;cursor:pointer;color:var(--mint);font-size:14px;font-weight:750}
 .recorded-example summary svg {vertical-align:middle;width:15px;height:15px;margin-inline:5px}
+.crawler-proof {margin-top:26px;border-block:1px solid #6c8072}
+.crawler-proof summary {padding:12px 0;cursor:pointer;color:var(--mint);font-size:14px;font-weight:800}
+.crawler-proof summary svg {vertical-align:middle;width:15px;height:15px;margin-inline:5px}
+.crawler-proof p {margin:0 0 13px;max-width:73ch;color:#d1ded5;font-size:14px}
 .recorded-example p {margin:10px 0;color:#d1ded5;font-size:14px}
 .recorded-frames {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px}
 .recorded-frames img {width:100%;height:auto;border:1px solid var(--frame-edge);border-radius:7px}

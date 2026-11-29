@@ -1,4 +1,4 @@
-const CACHE_NAME = "cinescene-pwa-v20261129-reel-v2";
+const CACHE_NAME = "cinescene-pwa-v20261129-proof-v1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,10 +6,10 @@ const ASSETS = [
   "./manifest.webmanifest",
   "./assets/styles.css?v=20261025-reel-v11",
   "./assets/app.js?v=20261124-startup-v1",
-  "./assets/intro/workspace-language.js?v=20261124-intro-v9",
+  "./assets/intro/workspace-language.js?v=20261129-proof-v1",
   "./assets/intro/index.html",
-  "./assets/intro/intro.css?v=20261129-reel-v1",
-  "./assets/intro/intro.js?v=20261129-reel-v2",
+  "./assets/intro/intro.css?v=20261129-proof-v1",
+  "./assets/intro/intro.js?v=20261129-proof-v1",
   "./assets/intro/projection.webp",
   "./assets/intro/cinema.webp",
   "./assets/intro/clue.webp",
